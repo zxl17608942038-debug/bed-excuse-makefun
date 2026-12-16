@@ -1,6 +1,7 @@
-# Bed Excuse entry, revised: commitment joke, bed's own voice.
-import os
-ENTRY = "You can't leave: last night you called me 'the only one who understands you,' and I take commitment very seriously. — Your bed"
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt","w",encoding="utf-8") as f:
-    f.write(ENTRY+"\n")
+# Bed excuse entry: commitment joke in the bed's voice.
+from pathlib import Path
+
+line = "You can't leave: last night you called me 'the only one who understands you,' and I take commitment very seriously. — Your bed"
+target = Path("/output/entry.txt")
+target.parent.mkdir(parents=True, exist_ok=True)
+target.write_text(line + "\n", encoding="utf-8")
